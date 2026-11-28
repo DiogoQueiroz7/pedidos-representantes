@@ -1,0 +1,27 @@
+# Maven
+**/target/
+
+# Java
+*.class
+
+# Banco H2
+**/data/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Eclipse
+.settings/
+.project
+.classpath
+
+# Arquivos locais e credenciais
+.env
+.env.*
+!.env.example
+*.log
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

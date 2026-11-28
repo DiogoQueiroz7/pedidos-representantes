@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Current File",
+      "request": "launch",
+      "mainClass": "${file}"
+    },
+    {
+      "type": "java",
+      "name": "ProdutoApplication",
+      "request": "launch",
+      "mainClass": "edu.ifms.produto.ProdutoApplication",
+      "projectName": "produto",
+      "cwd": "${workspaceFolder}/produto"
+    },
+    {
+      "type": "java",
+      "name": "ClienteApplication",
+      "request": "launch",
+      "mainClass": "edu.ifms.cliente.ClienteApplication",
+      "projectName": "cliente",
+      "cwd": "${workspaceFolder}/cliente"
+    },
+    {
+      "type": "java",
+      "name": "PedidoApplication",
+      "request": "launch",
+      "mainClass": "edu.ifms.pedido.PedidoApplication",
+      "projectName": "pedido",
+      "cwd": "${workspaceFolder}/pedido"
+    }
+  ]
+}
