@@ -7,6 +7,8 @@ Sistema para representantes comerciais registrarem os pedidos dos seus clientes.
 Integrantes:
 
 - Diogo Queiroz
+- Fillype Oliveira
+- Jonathan Patrocinio
 
 A documentação do projeto (domínio, arquitetura, diagrama e fluxo de dados) está em [docs/documentacao.md](docs/documentacao.md).
 
