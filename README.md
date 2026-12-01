@@ -160,6 +160,16 @@ Usuário `admin`, sem senha.
 
 Os três serviços também rodam no Render, no plano gratuito. Cada serviço tem um `Dockerfile` e o arquivo `render.yaml` na raiz descreve os três (Blueprint).
 
+Endereços publicados:
+
+| Serviço | Endereço |
+|---|---|
+| produto | https://pedidos-rep-produto.onrender.com/produtos |
+| cliente | https://pedidos-rep-cliente.onrender.com/clientes |
+| pedido | https://pedidos-rep-pedido.onrender.com/pedidos |
+
+Os testes da seção "Testando" funcionam do mesmo jeito, trocando `http://localhost:808x` pelo endereço do serviço.
+
 O Render não tem RabbitMQ, então usamos o plano gratuito do CloudAMQP. O endereço da instância (`amqps://...`) vai na variável `SPRING_RABBITMQ_ADDRESSES`, no painel do Render.
 
 | Variável | Serviço | Valor |
