@@ -1,0 +1,39 @@
+# Deploy dos três serviços no Render (plano gratuito)
+# O RabbitMQ fica no CloudAMQP (plano gratuito), porque o Render não tem RabbitMQ
+services:
+  - type: web
+    name: pedidos-rep-produto
+    runtime: docker
+    plan: free
+    rootDir: produto
+    envVars:
+      - key: PORT
+        value: "8081"
+      # Endereço do RabbitMQ (amqps://...), informado no painel do Render
+      - key: SPRING_RABBITMQ_ADDRESSES
+        sync: false
+
+  - type: web
+    name: pedidos-rep-cliente
+    runtime: docker
+    plan: free
+    rootDir: cliente
+    envVars:
+      - key: PORT
+        value: "8082"
+
+  - type: web
+    name: pedidos-rep-pedido
+    runtime: docker
+    plan: free
+    rootDir: pedido
+    envVars:
+      - key: PORT
+        value: "8083"
+      # Endereços públicos dos outros serviços no Render
+      - key: SERVICES_PRODUTO_URL
+        value: https://pedidos-rep-produto.onrender.com
+      - key: SERVICES_CLIENTE_URL
+        value: https://pedidos-rep-cliente.onrender.com
+      - key: SPRING_RABBITMQ_ADDRESSES
+        sync: false

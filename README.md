@@ -155,3 +155,21 @@ Console do H2 de cada serviço:
 | pedido | http://localhost:8083/h2-console | jdbc:h2:file:./data/pedido |
 
 Usuário `admin`, sem senha.
+
+## Deploy no Render
+
+Os três serviços também rodam no Render, no plano gratuito. Cada serviço tem um `Dockerfile` e o arquivo `render.yaml` na raiz descreve os três (Blueprint).
+
+O Render não tem RabbitMQ, então usamos o plano gratuito do CloudAMQP. O endereço da instância (`amqps://...`) vai na variável `SPRING_RABBITMQ_ADDRESSES`, no painel do Render.
+
+| Variável | Serviço | Valor |
+|---|---|---|
+| `PORT` | todos | porta do serviço (8081, 8082 e 8083) |
+| `SPRING_RABBITMQ_ADDRESSES` | produto e pedido | endereço do CloudAMQP |
+| `SERVICES_PRODUTO_URL` | pedido | endereço público do produto no Render |
+| `SERVICES_CLIENTE_URL` | pedido | endereço público do cliente no Render |
+
+Observações do plano gratuito:
+
+- o serviço dorme depois de 15 minutos sem acesso, e a primeira requisição depois disso demora uns 2 minutos;
+- o banco H2 volta vazio sempre que o serviço reinicia.
